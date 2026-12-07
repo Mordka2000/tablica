@@ -5,8 +5,8 @@ Wspólna tablica na żywo. Korepetytor ma konto i listę tablic, uczeń wchodzi 
 ## Uruchomienie
 
 1. Załóż konto na [dash.cloudflare.com](https://dash.cloudflare.com/sign-up) (plan Free).
-2. **Workers & Pages → Create → import z GitHuba**, wybierz to repo. Nazwa projektu musi zostać `tablica-cloudflare`, polecenie wdrożenia `npx wrangler deploy`, polecenie budowania puste.
-3. Kliknij **Deploy**. Adres będzie w stylu `tablica-cloudflare.nazwa.workers.dev`.
+2. **Workers & Pages → Create → import z GitHuba**, wybierz to repo. Nazwa projektu musi zostać `tablica`, polecenie wdrożenia `npx wrangler deploy`, polecenie budowania puste.
+3. Kliknij **Deploy**. Adres będzie w stylu `tablica.nazwa.workers.dev`.
 4. **Od razu** wejdź tam na `/logowanie` i załóż konto korepetytora. Zakłada je pierwsza osoba, która tam wejdzie.
 
 Każda zmiana w gałęzi `main` wdraża się sama. Konto i tablice zostają.
