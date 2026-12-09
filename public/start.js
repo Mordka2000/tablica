@@ -1,16 +1,7 @@
 // adres/#KOD otwiera tablicę, sam adres pokazuje stronę główną
 const kod = decodeURIComponent(location.hash.slice(1)).trim().toUpperCase(), strona = document.getElementById('strona');
 addEventListener('hashchange', () => location.reload());
-// CHWILOWO: strona główna pokazuje zdjęcie z linku w public/zdjecie.txt (pusty plik = zwykła strona)
-if (!kod) {
-  const src = (await fetch('/zdjecie.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').catch(() => '')).trim().split('\n')[0].trim();
-  if (/^https:\/\//.test(src)) {
-    const img = Object.assign(document.createElement('img'), { src, alt: '' });
-    img.style.cssText = 'display:block;width:100vw;height:100vh;object-fit:contain;background:#000';
-    img.onerror = () => { img.remove(); strona.hidden = false; };
-    document.body.style.cssText = 'margin:0;background:#000;overflow:hidden'; document.body.append(img);
-  } else strona.hidden = false;
-}
+if (!kod) strona.hidden = false;
 else {
   const r = await fetch('/kod/' + encodeURIComponent(kod)).catch(() => null);
   if (r?.ok) {
